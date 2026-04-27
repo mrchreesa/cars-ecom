@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { format } from "date-fns";
 import { Poppins } from "next/font/google";
-import { Bike, Car, ShoppingCart, MapPin, Calendar, Star, Search, Trash2, X, Filter, Heart, Sparkles, Zap, Shield, Clock } from "lucide-react";
+import { Bike, Car, ShoppingCart, MapPin, Calendar, Star, Search, Trash2, X, Filter, Heart, Sparkles, Zap, Shield, Clock, Menu, ChevronRight, PlayCircle, Users, Award, TrendingUp } from "lucide-react";
 
 const poppins = Poppins({
 	subsets: ["latin"],
@@ -268,8 +268,19 @@ export default function VehicleRentalApp() {
 	// Rental duration state
 	const [useDaysInput, setUseDaysInput] = useState(false);
 	const [manualDays, setManualDays] = useState(1);
+	// Navbar UI state
+	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+	const [scrolled, setScrolled] = useState(false);
 
 	const scrollPosRef = useRef(0);
+
+	// Detect scroll to enhance navbar appearance
+	useEffect(() => {
+		const handleScroll = () => setScrolled(window.scrollY > 12);
+		handleScroll();
+		window.addEventListener("scroll", handleScroll, { passive: true });
+		return () => window.removeEventListener("scroll", handleScroll);
+	}, []);
 
 	// Update vehicle locations to US cities
 	useEffect(() => {
@@ -524,227 +535,487 @@ export default function VehicleRentalApp() {
 			</AnimatePresence>
 
 			{/* Header */}
-			<header className="sticky top-0 z-40 shadow-sm" style={{ backgroundColor: currentTheme.card }}>
+			<header
+				className={`sticky top-0 z-40 transition-all duration-300 ${scrolled ? "backdrop-blur-xl shadow-lg" : "backdrop-blur-md"}`}
+				style={{
+					backgroundColor: scrolled ? (isDarkMode ? "rgba(45, 55, 72, 0.85)" : "rgba(255, 255, 255, 0.85)") : isDarkMode ? "rgba(45, 55, 72, 0.6)" : "rgba(255, 255, 255, 0.6)",
+					borderBottom: `1px solid ${scrolled ? currentTheme.border : "transparent"}`,
+				}}
+			>
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-					<div className="flex justify-between items-center py-4">
-						<div className="flex items-center">
-							<div className="text-2xl font-bold" style={{ color: currentTheme.primary }}>
-								CarGo
-							</div>
-						</div>
-
-						<div className="flex items-center space-x-5">
-							<button
-								onClick={toggleDarkMode}
-								className="text-sm font-medium rounded-full p-2 transition-colors duration-200 cursor-pointer"
+					<div className="flex justify-between items-center py-3.5">
+						{/* Logo */}
+						<motion.a href="#" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4 }} className="flex items-center gap-2.5 group">
+							<div
+								className="relative w-10 h-10 rounded-xl flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
 								style={{
-									backgroundColor: `${currentTheme.primary}20`,
-									color: currentTheme.primary,
+									background: `linear-gradient(135deg, ${currentTheme.primary} 0%, ${currentTheme.accent} 100%)`,
+									boxShadow: `0 8px 20px -4px ${currentTheme.primary}55`,
 								}}
 							>
-								{isDarkMode ? (
-									<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-										<circle cx="12" cy="12" r="5"></circle>
-										<line x1="12" y1="1" x2="12" y2="3"></line>
-										<line x1="12" y1="21" x2="12" y2="23"></line>
-										<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-										<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-										<line x1="1" y1="12" x2="3" y2="12"></line>
-										<line x1="21" y1="12" x2="23" y2="12"></line>
-										<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-										<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-									</svg>
-								) : (
-									<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-										<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-									</svg>
-								)}
-							</button>
+								<Car size={22} color="#fff" strokeWidth={2.4} />
+								<span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full" style={{ backgroundColor: currentTheme.secondary, boxShadow: `0 0 0 2px ${isDarkMode ? "#2D3748" : "#FFFFFF"}` }}></span>
+							</div>
+							<div className="flex flex-col leading-none">
+								<span className="text-2xl font-extrabold tracking-tight" style={{ color: currentTheme.text }}>
+									Car<span style={{ color: currentTheme.primary }}>Go</span>
+								</span>
+								<span className="text-[10px] font-medium tracking-[0.18em] uppercase mt-0.5" style={{ color: currentTheme.textLight }}>
+									Drive your way
+								</span>
+							</div>
+						</motion.a>
 
-							<button onClick={() => setShowCart(!showCart)} className="relative transition-colors duration-200 cursor-pointer" style={{ color: currentTheme.text }}>
-								<ShoppingCart size={22} />
-								{cart.length > 0 && (
-									<span
-										className="absolute -top-2 -right-2 w-5 h-5 flex items-center justify-center text-xs font-medium rounded-full"
-										style={{
-											backgroundColor: currentTheme.secondary,
-											color: "#FFFFFF",
-										}}
-									>
-										{cart.length}
+						{/* Desktop Nav */}
+						<nav className="hidden lg:flex items-center gap-1 p-1 rounded-full" style={{ backgroundColor: isDarkMode ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.04)" }}>
+							{[
+								{ label: "Home", href: "#" },
+								{ label: "Vehicles", href: "#vehicles-section" },
+								{ label: "How it Works", href: "#" },
+								{ label: "About", href: "#" },
+								{ label: "Contact", href: "#" },
+							].map((link, idx) => (
+								<a
+									key={link.label}
+									href={link.href}
+									className="relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 hover:text-white"
+									style={{ color: idx === 0 ? currentTheme.primary : currentTheme.textLight }}
+									onMouseEnter={(e) => {
+										if (idx !== 0) {
+											e.currentTarget.style.color = currentTheme.text;
+											e.currentTarget.style.backgroundColor = isDarkMode ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)";
+										}
+									}}
+									onMouseLeave={(e) => {
+										if (idx !== 0) {
+											e.currentTarget.style.color = currentTheme.textLight;
+											e.currentTarget.style.backgroundColor = "transparent";
+										}
+									}}
+								>
+									{idx === 0 && <span className="absolute inset-0 rounded-full" style={{ backgroundColor: `${currentTheme.primary}18` }} />}
+									<span className="relative">{link.label}</span>
+								</a>
+							))}
+						</nav>
+
+						{/* Right actions */}
+						<div className="flex items-center gap-2 sm:gap-3">
+							{/* Wishlist */}
+							<button
+								onClick={() => showNotificationMessage(`${wishlist.length} item${wishlist.length === 1 ? "" : "s"} in your wishlist`)}
+								className="relative hidden sm:flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 cursor-pointer hover:scale-105"
+								style={{ backgroundColor: isDarkMode ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)", color: currentTheme.text }}
+								aria-label="Wishlist"
+							>
+								<Heart size={18} />
+								{wishlist.length > 0 && (
+									<span className="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center text-[10px] font-semibold rounded-full ring-2" style={{ backgroundColor: currentTheme.secondary, color: "#fff", boxShadow: `0 2px 6px ${currentTheme.secondary}66` }}>
+										{wishlist.length}
 									</span>
 								)}
 							</button>
+
+							{/* Theme toggle */}
+							<button
+								onClick={toggleDarkMode}
+								className="relative flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 cursor-pointer hover:scale-105 overflow-hidden"
+								style={{ backgroundColor: isDarkMode ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)", color: currentTheme.text }}
+								aria-label="Toggle theme"
+							>
+								<AnimatePresence mode="wait" initial={false}>
+									{isDarkMode ? (
+										<motion.svg key="sun" initial={{ opacity: 0, rotate: -90 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0, rotate: 90 }} transition={{ duration: 0.25 }} xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+											<circle cx="12" cy="12" r="5"></circle>
+											<line x1="12" y1="1" x2="12" y2="3"></line>
+											<line x1="12" y1="21" x2="12" y2="23"></line>
+											<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+											<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+											<line x1="1" y1="12" x2="3" y2="12"></line>
+											<line x1="21" y1="12" x2="23" y2="12"></line>
+											<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+											<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+										</motion.svg>
+									) : (
+										<motion.svg key="moon" initial={{ opacity: 0, rotate: 90 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0, rotate: -90 }} transition={{ duration: 0.25 }} xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+											<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+										</motion.svg>
+									)}
+								</AnimatePresence>
+							</button>
+
+							{/* Cart */}
+							<button
+								onClick={() => setShowCart(!showCart)}
+								className="relative flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 cursor-pointer hover:scale-105"
+								style={{ backgroundColor: isDarkMode ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)", color: currentTheme.text }}
+								aria-label="Cart"
+							>
+								<ShoppingCart size={18} />
+								{cart.length > 0 && (
+									<motion.span
+										initial={{ scale: 0 }}
+										animate={{ scale: 1 }}
+										className="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center text-[10px] font-semibold rounded-full ring-2"
+										style={{
+											backgroundColor: currentTheme.secondary,
+											color: "#FFFFFF",
+											boxShadow: `0 2px 6px ${currentTheme.secondary}66`,
+										}}
+									>
+										{cart.length}
+									</motion.span>
+								)}
+							</button>
+
+							{/* Sign in */}
+							<button
+								className="hidden md:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer hover:scale-[1.03]"
+								style={{
+									background: `linear-gradient(135deg, ${currentTheme.primary} 0%, ${currentTheme.accent} 100%)`,
+									color: "#fff",
+									boxShadow: `0 8px 18px -6px ${currentTheme.primary}99`,
+								}}
+								onClick={() => showNotificationMessage("Sign in coming soon!")}
+							>
+								Sign In
+								<ChevronRight size={16} />
+							</button>
+
+							{/* Mobile menu button */}
+							<button
+								onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+								className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 cursor-pointer"
+								style={{ backgroundColor: isDarkMode ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)", color: currentTheme.text }}
+								aria-label="Menu"
+							>
+								<AnimatePresence mode="wait" initial={false}>
+									{mobileMenuOpen ? (
+										<motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+											<X size={20} />
+										</motion.span>
+									) : (
+										<motion.span key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
+											<Menu size={20} />
+										</motion.span>
+									)}
+								</AnimatePresence>
+							</button>
 						</div>
 					</div>
+
+					{/* Mobile menu */}
+					<AnimatePresence>
+						{mobileMenuOpen && (
+							<motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="lg:hidden overflow-hidden">
+								<div className="py-4 flex flex-col gap-1 border-t" style={{ borderColor: currentTheme.border }}>
+									{[
+										{ label: "Home", href: "#" },
+										{ label: "Vehicles", href: "#vehicles-section" },
+										{ label: "How it Works", href: "#" },
+										{ label: "About", href: "#" },
+										{ label: "Contact", href: "#" },
+									].map((link) => (
+										<a key={link.label} href={link.href} onClick={() => setMobileMenuOpen(false)} className="px-4 py-3 rounded-xl text-sm font-medium transition-colors" style={{ color: currentTheme.text, backgroundColor: "transparent" }}>
+											{link.label}
+										</a>
+									))}
+									<button
+										onClick={() => {
+											setMobileMenuOpen(false);
+											showNotificationMessage("Sign in coming soon!");
+										}}
+										className="mt-2 mx-4 py-3 rounded-xl text-sm font-semibold cursor-pointer"
+										style={{ background: `linear-gradient(135deg, ${currentTheme.primary} 0%, ${currentTheme.accent} 100%)`, color: "#fff" }}
+									>
+										Sign In
+									</button>
+								</div>
+							</motion.nav>
+						)}
+					</AnimatePresence>
 				</div>
 			</header>
 
 			{/* Hero section */}
 			<section
-				className="relative py-24 md:py-32 overflow-hidden"
+				className="relative pt-16 pb-24 md:pt-24 md:pb-32 overflow-hidden isolate"
 				style={{
-					background: `linear-gradient(135deg, ${currentTheme.primary} 0%, ${currentTheme.accent} 100%)`,
+					background: isDarkMode ? `linear-gradient(135deg, #0f172a 0%, ${currentTheme.primary} 55%, #1e1b4b 100%)` : `linear-gradient(135deg, #4F46E5 0%, ${currentTheme.primary} 50%, ${currentTheme.accent} 100%)`,
 					color: "#FFFFFF",
 				}}
 			>
-				<div className="absolute inset-0 overflow-hidden opacity-10">
-					<div className="absolute -right-5 -top-5 w-40 h-40 md:w-64 md:h-64 rounded-full" style={{ backgroundColor: "#FFFFFF" }}></div>
-					<div className="absolute left-1/4 top-1/4 w-20 h-20 rounded-full" style={{ backgroundColor: "#FFFFFF" }}></div>
-					<div className="absolute right-1/4 bottom-10 w-32 h-32 rounded-full" style={{ backgroundColor: "#FFFFFF" }}></div>
-					<div className="absolute left-10 bottom-32 w-24 h-24 rounded-full" style={{ backgroundColor: "#FFFFFF" }}></div>
+				{/* Animated gradient blobs */}
+				<div className="absolute inset-0 -z-10 overflow-hidden">
+					<div
+						className="animate-blob absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full opacity-40 blur-3xl"
+						style={{
+							background: `radial-gradient(circle at 30% 30%, ${currentTheme.accent}, transparent 70%)`,
+						}}
+					></div>
+					<div
+						className="animate-blob-delay absolute top-20 -right-40 w-[520px] h-[520px] rounded-full opacity-50 blur-3xl"
+						style={{
+							background: `radial-gradient(circle at 60% 40%, ${currentTheme.secondary}, transparent 70%)`,
+						}}
+					></div>
+					<div
+						className="animate-blob-slow absolute -bottom-40 left-1/3 w-[420px] h-[420px] rounded-full opacity-40 blur-3xl"
+						style={{
+							background: `radial-gradient(circle at 50% 50%, #60A5FA, transparent 70%)`,
+						}}
+					></div>
 				</div>
 
+				{/* Subtle grid pattern */}
+				<div className="absolute inset-0 -z-10 hero-grid-pattern opacity-50"></div>
+
+				{/* Floating decorative icons */}
+				<motion.div initial={{ opacity: 0 }} animate={{ opacity: 0.18 }} transition={{ duration: 1.2, delay: 0.4 }} className="absolute inset-0 -z-10 pointer-events-none">
+					<div className="animate-float-slow absolute top-[18%] left-[6%] hidden lg:block">
+						<Car size={40} className="text-white" />
+					</div>
+					<div className="animate-float-slow absolute bottom-[18%] right-[8%] hidden lg:block" style={{ animationDelay: "-3s" }}>
+						<Sparkles size={32} className="text-white" />
+					</div>
+					<div className="animate-float-slow absolute top-[28%] right-[14%] hidden lg:block" style={{ animationDelay: "-1.5s" }}>
+						<Bike size={28} className="text-white" />
+					</div>
+				</motion.div>
+
 				<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-					<div className="flex flex-col lg:flex-row items-center justify-between">
-						<div className="text-center lg:text-left w-full lg:w-1/2 mb-12 lg:mb-0">
-							<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="mb-6 inline-block">
-								<span className="px-4 py-1.5 rounded-full text-sm font-medium bg-white bg-opacity-20 backdrop-blur-sm text-black">#1 Vehicle Rental Service in the USA</span>
+					<div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+						{/* Left content */}
+						<div className="text-center lg:text-left lg:col-span-7">
+							{/* Badge */}
+							<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="mb-7 inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5 rounded-full backdrop-blur-md border border-white/20 bg-white/10 shadow-lg">
+								<span className="flex items-center justify-center w-7 h-7 rounded-full" style={{ backgroundColor: currentTheme.secondary }}>
+									<Sparkles size={14} className="text-white" />
+								</span>
+								<span className="text-sm font-medium text-white">
+									#1 Vehicle Rental Service <span className="opacity-75">in the USA</span>
+								</span>
 							</motion.div>
-							<motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
-								Rent Your{" "}
-								<span className="inline-block relative">
-									Perfect
-									<svg className="absolute -bottom-2 w-full h-3 opacity-70" viewBox="0 0 200 15" xmlns="http://www.w3.org/2000/svg">
-										<path d="M1 11C20.9706 5.88878 70.9706 -3.11122 119 3.88878C167.029 10.8888 187.029 12.8888 199 11" stroke="white" strokeWidth="3" strokeLinecap="round" fill="none" />
-									</svg>
-								</span>{" "}
-								Ride
+
+							{/* Heading */}
+							<motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }} className="text-4xl sm:text-5xl lg:text-[64px] font-extrabold mb-6 leading-[1.05] tracking-tight">
+								<span className="block text-white/95">Rent Your</span>
+								<span className="block">
+									<span className="relative inline-block">
+										<span className="shine-text">Perfect</span>
+										<svg className="absolute -bottom-1.5 left-0 w-full h-3 opacity-80" viewBox="0 0 200 15" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+											<path d="M1 11C20.9706 5.88878 70.9706 -3.11122 119 3.88878C167.029 10.8888 187.029 12.8888 199 11" stroke={currentTheme.secondary} strokeWidth="3" strokeLinecap="round" fill="none" />
+										</svg>
+									</span>{" "}
+									<span className="text-white">Ride</span>
+								</span>
+								<span className="block text-white/80 text-2xl sm:text-3xl lg:text-4xl font-semibold mt-3">in seconds.</span>
 							</motion.h1>
-							<motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="text-xl opacity-90 mb-10 max-w-lg mx-auto lg:mx-0">
-								Choose from a wide range of premium vehicles at affordable prices. Book instantly and hit the road with confidence!
+
+							{/* Subheading */}
+							<motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.25 }} className="text-base sm:text-lg lg:text-xl text-white/85 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+								From sleek city scooters to luxury sedans &mdash; choose from <span className="font-semibold text-white">500+ premium vehicles</span> at unbeatable prices. No hidden fees, instant confirmation.
 							</motion.p>
 
-							<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }} className="flex flex-wrap justify-center lg:justify-start gap-8 mb-8 text-center">
-								<div>
-									<div className="text-3xl font-bold mb-1">10K+</div>
-									<div className="text-sm opacity-80">Happy Customers</div>
-								</div>
-								<div>
-									<div className="text-3xl font-bold mb-1">100+</div>
-									<div className="text-sm opacity-80">Cities Covered</div>
-								</div>
-								<div>
-									<div className="text-3xl font-bold mb-1">500+</div>
-									<div className="text-sm opacity-80">Premium Vehicles</div>
-								</div>
+							{/* CTA Buttons */}
+							<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.35 }} className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-12">
+								<button
+									onClick={() => {
+										const el = document.getElementById("vehicles-section");
+										if (el) el.scrollIntoView({ behavior: "smooth" });
+									}}
+									className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold bg-white text-gray-900 shadow-2xl hover:scale-[1.03] transition-all duration-300 cursor-pointer"
+									style={{ boxShadow: "0 20px 40px -12px rgba(0,0,0,0.4)" }}
+								>
+									Browse Vehicles
+									<ChevronRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
+								</button>
+								<button onClick={() => showNotificationMessage("Demo video coming soon!")} className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold text-white border border-white/30 backdrop-blur-md bg-white/10 hover:bg-white/20 transition-all duration-300 cursor-pointer">
+									<PlayCircle size={20} className="transition-transform duration-300 group-hover:scale-110" />
+									Watch How It Works
+								</button>
+							</motion.div>
+
+							{/* Stats with icons */}
+							<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45 }} className="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto lg:mx-0">
+								{[
+									{ icon: Users, value: "10K+", label: "Happy Customers" },
+									{ icon: MapPin, value: "100+", label: "Cities Covered" },
+									{ icon: Award, value: "500+", label: "Premium Vehicles" },
+								].map((stat, i) => (
+									<div key={stat.label} className="relative group">
+										<div className="absolute inset-0 bg-white/5 rounded-2xl backdrop-blur-md border border-white/15 transition-all duration-300 group-hover:bg-white/10 group-hover:border-white/25"></div>
+										<div className="relative px-3 py-4 sm:px-4 sm:py-5 text-left">
+											<div className="flex items-center gap-2 mb-1.5 text-white/80">
+												<stat.icon size={16} />
+												<span className="text-[10px] sm:text-xs uppercase tracking-wider font-medium">{stat.label}</span>
+											</div>
+											<div className="text-2xl sm:text-3xl font-extrabold text-white">{stat.value}</div>
+										</div>
+									</div>
+								))}
 							</motion.div>
 						</div>
 
-						<motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.3 }} className="w-full lg:w-[500px]">
-							<div className={`${!isDarkMode ? "bg-white bg-opacity-15" : "bg-gray-800 bg-opacity-30"} backdrop-blur-md p-6 md:p-8 rounded-2xl shadow-xl border ${!isDarkMode ? "border-black border-opacity-20" : "border-gray-600 border-opacity-30"}`}>
-								<h2 className="text-xl md:text-2xl font-bold mb-6 text-center drop-shadow-md" style={{ color: isDarkMode ? "white" : "black" }}>
-									Find Your Ideal Vehicle
-								</h2>
+						{/* Right: Booking card */}
+						<motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.3 }} className="lg:col-span-5 relative">
+							{/* Decorative glow behind card */}
+							<div className="absolute -inset-4 rounded-[2rem] opacity-50 blur-2xl -z-10" style={{ background: `linear-gradient(135deg, ${currentTheme.secondary}, ${currentTheme.accent})` }}></div>
 
-								<div className="space-y-5">
-									<div className="relative">
-										<div className="flex items-center absolute inset-y-0 left-0 pl-4" style={{ color: isDarkMode ? "white" : "black" }}>
-											<MapPin size={20} />
+							{/* Floating badge */}
+							<motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, delay: 0.7 }} className="absolute -top-4 -right-3 sm:-right-6 z-10 flex items-center gap-1.5 px-3 py-2 rounded-full bg-white shadow-2xl">
+								<TrendingUp size={14} className="text-emerald-500" />
+								<span className="text-xs font-semibold text-gray-900">Best Price Guarantee</span>
+							</motion.div>
+
+							<div
+								className="relative p-6 md:p-7 rounded-3xl shadow-2xl border overflow-hidden"
+								style={{
+									background: isDarkMode ? "linear-gradient(135deg, rgba(45,55,72,0.85), rgba(26,32,44,0.75))" : "linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85))",
+									borderColor: isDarkMode ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.6)",
+									backdropFilter: "blur(24px)",
+									WebkitBackdropFilter: "blur(24px)",
+									boxShadow: "0 30px 60px -15px rgba(0,0,0,0.35)",
+								}}
+							>
+								{/* Decorative corner accent */}
+								<div className="absolute -top-12 -right-12 w-32 h-32 rounded-full blur-2xl opacity-30" style={{ backgroundColor: currentTheme.primary }}></div>
+
+								<div className="relative">
+									<div className="flex items-center gap-2 mb-1">
+										<div className="h-1 w-8 rounded-full" style={{ backgroundColor: currentTheme.primary }}></div>
+										<span className="text-xs font-semibold uppercase tracking-widest" style={{ color: currentTheme.primary }}>
+											Quick Booking
+										</span>
+									</div>
+									<h2 className="text-2xl md:text-[26px] font-extrabold mb-5 leading-tight" style={{ color: isDarkMode ? "#fff" : currentTheme.text }}>
+										Find Your Ideal Vehicle
+									</h2>
+
+									<div className="space-y-4">
+										{/* Location */}
+										<div>
+											<label className="block text-xs font-semibold mb-1.5 uppercase tracking-wider" style={{ color: isDarkMode ? "#cbd5e0" : currentTheme.textLight }}>
+												Pickup Location
+											</label>
+											<div className="relative">
+												<div className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none" style={{ color: currentTheme.primary }}>
+													<MapPin size={18} />
+												</div>
+												<select
+													className="w-full pl-11 pr-9 py-3.5 rounded-xl border-2 appearance-none focus:outline-none focus:ring-2 transition-all duration-200 cursor-pointer text-sm font-medium"
+													value={location}
+													onChange={(e) => setLocation(e.target.value)}
+													style={{
+														backgroundColor: isDarkMode ? "rgba(23, 23, 23, 0.5)" : "rgba(255,255,255,0.85)",
+														color: isDarkMode ? "#fff" : currentTheme.text,
+														borderColor: isDarkMode ? "rgba(255,255,255,0.12)" : currentTheme.border,
+													}}
+												>
+													<option value="" disabled>
+														Select your city
+													</option>
+													{locations.map((loc) => (
+														<option key={loc} value={loc}>
+															{loc}
+														</option>
+													))}
+												</select>
+												<svg className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={currentTheme.textLight} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+													<polyline points="6 9 12 15 18 9"></polyline>
+												</svg>
+											</div>
 										</div>
-										<select
-											className="w-full pl-12 pr-4 py-3.5 rounded-xl border appearance-none focus:outline-none focus:ring-2 transition-all duration-200 cursor-pointer"
-											value={location}
-											onChange={(e) => setLocation(e.target.value)}
+
+										{/* Dates */}
+										<div className="grid grid-cols-2 gap-3">
+											<div>
+												<label className="block text-xs font-semibold mb-1.5 uppercase tracking-wider" style={{ color: isDarkMode ? "#cbd5e0" : currentTheme.textLight }}>
+													Pickup
+												</label>
+												<div className="relative">
+													<div className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none" style={{ color: currentTheme.primary }}>
+														<Calendar size={18} />
+													</div>
+													<input
+														type="date"
+														className="w-full pl-11 pr-3 py-3.5 rounded-xl border-2 focus:outline-none focus:ring-2 transition-all duration-200 cursor-pointer text-sm font-medium"
+														value={pickupDate}
+														onChange={(e) => setPickupDate(e.target.value)}
+														min={new Date().toISOString().split("T")[0]}
+														style={{
+															backgroundColor: isDarkMode ? "rgba(23, 23, 23, 0.5)" : "rgba(255,255,255,0.85)",
+															color: isDarkMode ? "#fff" : currentTheme.text,
+															borderColor: isDarkMode ? "rgba(255,255,255,0.12)" : currentTheme.border,
+															colorScheme: isDarkMode ? "dark" : "light",
+														}}
+													/>
+												</div>
+											</div>
+
+											<div>
+												<label className="block text-xs font-semibold mb-1.5 uppercase tracking-wider" style={{ color: isDarkMode ? "#cbd5e0" : currentTheme.textLight }}>
+													Return
+												</label>
+												<div className="relative">
+													<div className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none" style={{ color: currentTheme.primary }}>
+														<Calendar size={18} />
+													</div>
+													<input
+														type="date"
+														className="w-full pl-11 pr-3 py-3.5 rounded-xl border-2 focus:outline-none focus:ring-2 transition-all duration-200 cursor-pointer text-sm font-medium"
+														value={returnDate}
+														onChange={(e) => setReturnDate(e.target.value)}
+														min={pickupDate || new Date().toISOString().split("T")[0]}
+														style={{
+															backgroundColor: isDarkMode ? "rgba(23, 23, 23, 0.5)" : "rgba(255,255,255,0.85)",
+															color: isDarkMode ? "#fff" : currentTheme.text,
+															borderColor: isDarkMode ? "rgba(255,255,255,0.12)" : currentTheme.border,
+															colorScheme: isDarkMode ? "dark" : "light",
+														}}
+													/>
+												</div>
+											</div>
+										</div>
+
+										{/* Submit */}
+										<button
+											onClick={() => {
+												if (location && pickupDate && returnDate) {
+													const vehiclesSection = document.getElementById("vehicles-section");
+													if (vehiclesSection) {
+														vehiclesSection.scrollIntoView({ behavior: "smooth" });
+													}
+												} else {
+													showNotificationMessage("Please fill all fields");
+												}
+											}}
+											className="group relative w-full py-4 mt-1 rounded-xl font-semibold text-white transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer overflow-hidden hover:scale-[1.02]"
 											style={{
-												backgroundColor: isDarkMode ? "rgba(23, 23, 23, 0.4)" : "rgba(255,255,255,0.25)",
-												color: isDarkMode ? "white" : "black",
-												borderColor: isDarkMode ? "rgba(255,255,255,0.2)" : "black",
-												boxShadow: "none",
-												textShadow: !isDarkMode ? "0px 1px 2px rgba(0,0,0,0.2)" : "none",
+												background: `linear-gradient(135deg, ${currentTheme.primary} 0%, ${currentTheme.accent} 100%)`,
+												boxShadow: `0 14px 30px -10px ${currentTheme.primary}99`,
 											}}
 										>
-											<option value="" disabled>
-												Select Location
-											</option>
-											{locations.map((loc) => (
-												<option key={loc} value={loc}>
-													{loc}
-												</option>
-											))}
-										</select>
-									</div>
+											<Search size={18} className="transition-transform duration-300 group-hover:rotate-12" />
+											<span>Find Vehicles</span>
+											<ChevronRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
+										</button>
 
-									<div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-										<div className="relative">
-											<div className="flex items-center absolute inset-y-0 left-0 pl-4" style={{ color: isDarkMode ? "white" : "black" }}>
-												<Calendar size={20} />
-											</div>
-											<input
-												type="date"
-												className="w-full pl-12 pr-4 py-3.5 rounded-xl border focus:outline-none focus:ring-2 transition-all duration-200 cursor-pointer"
-												value={pickupDate}
-												onChange={(e) => setPickupDate(e.target.value)}
-												min={new Date().toISOString().split("T")[0]}
-												placeholder="Pickup Date"
-												style={{
-													backgroundColor: isDarkMode ? "rgba(23, 23, 23, 0.4)" : "rgba(255,255,255,0.25)",
-													color: isDarkMode ? "white" : "black",
-													borderColor: isDarkMode ? "rgba(255,255,255,0.2)" : "black",
-													textShadow: !isDarkMode ? "0px 1px 2px rgba(0,0,0,0.2)" : "none",
-												}}
-											/>
-										</div>
-
-										<div className="relative">
-											<div className="flex items-center absolute inset-y-0 left-0 pl-4" style={{ color: isDarkMode ? "white" : "black" }}>
-												<Calendar size={20} />
-											</div>
-											<input
-												type="date"
-												className="w-full pl-12 pr-4 py-3.5 rounded-xl border focus:outline-none focus:ring-2 transition-all duration-200 cursor-pointer"
-												value={returnDate}
-												onChange={(e) => setReturnDate(e.target.value)}
-												min={pickupDate || new Date().toISOString().split("T")[0]}
-												placeholder="Return Date"
-												style={{
-													backgroundColor: isDarkMode ? "rgba(23, 23, 23, 0.4)" : "rgba(255,255,255,0.25)",
-													color: isDarkMode ? "white" : "black",
-													borderColor: isDarkMode ? "rgba(255,255,255,0.2)" : "black",
-													textShadow: !isDarkMode ? "0px 1px 2px rgba(0,0,0,0.2)" : "none",
-												}}
-											/>
-										</div>
-									</div>
-
-									<button
-										onClick={() => {
-											if (location && pickupDate && returnDate) {
-												const vehiclesSection = document.getElementById("vehicles-section");
-												if (vehiclesSection) {
-													vehiclesSection.scrollIntoView({
-														behavior: "smooth",
-													});
-												}
-											} else {
-												showNotificationMessage("Please fill all fields");
-											}
-										}}
-										className="w-full py-4 mt-2 rounded-xl font-medium transition duration-300 flex items-center justify-center bg-blue-500 cursor-pointer"
-									>
-										<Search size={18} className="mr-2" />
-										Find Vehicles
-									</button>
-
-									<div className="pt-4 mt-4 border-t border-opacity-30">
-										<div className="flex items-center justify-center gap-4">
-											<div className="flex items-center">
-												<Shield size={16} className="mr-1.5" />
-												<span className="text-xs font-medium drop-shadow-sm" style={{ color: isDarkMode ? "white" : "inherit" }}>
-													Secure Booking
-												</span>
-											</div>
-											<div className="flex items-center">
-												<Clock size={16} className="mr-1.5" />
-												<span className="text-xs font-medium drop-shadow-sm" style={{ color: isDarkMode ? "white" : "inherit" }}>
-													24/7 Support
-												</span>
-											</div>
-											<div className="flex items-center">
-												<Sparkles size={16} className="mr-1.5" />
-												<span className="text-xs font-medium drop-shadow-sm" style={{ color: isDarkMode ? "white" : "inherit" }}>
-													Best Rates
-												</span>
+										{/* Trust badges */}
+										<div className="pt-4 mt-2 border-t" style={{ borderColor: isDarkMode ? "rgba(255,255,255,0.08)" : currentTheme.border }}>
+											<div className="grid grid-cols-3 gap-2">
+												{[
+													{ icon: Shield, label: "Secure" },
+													{ icon: Clock, label: "24/7 Support" },
+													{ icon: Sparkles, label: "Best Rates" },
+												].map((badge) => (
+													<div key={badge.label} className="flex flex-col items-center justify-center gap-1 py-2 rounded-lg" style={{ backgroundColor: isDarkMode ? "rgba(255,255,255,0.04)" : `${currentTheme.primary}08` }}>
+														<badge.icon size={16} style={{ color: currentTheme.primary }} />
+														<span className="text-[11px] font-semibold" style={{ color: isDarkMode ? "#fff" : currentTheme.text }}>
+															{badge.label}
+														</span>
+													</div>
+												))}
 											</div>
 										</div>
 									</div>
@@ -753,6 +1024,13 @@ export default function VehicleRentalApp() {
 						</motion.div>
 					</div>
 				</motion.div>
+
+				{/* Bottom wave/curve transition */}
+				<div className="absolute bottom-0 left-0 right-0 -z-10 pointer-events-none">
+					<svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="w-full h-12 md:h-20" xmlns="http://www.w3.org/2000/svg">
+						<path d="M0,40 C240,90 480,0 720,30 C960,60 1200,80 1440,40 L1440,80 L0,80 Z" fill={currentTheme.background} />
+					</svg>
+				</div>
 			</section>
 
 			<main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

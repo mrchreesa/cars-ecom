@@ -1,0 +1,489 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e5]:
+        - link "CarGo Drive your way" [ref=e6] [cursor=pointer]:
+          - /url: "#"
+          - img [ref=e8]
+          - generic [ref=e13]:
+            - generic [ref=e14]: CarGo
+            - generic [ref=e15]: Drive your way
+        - navigation [ref=e16]:
+          - link "Home" [ref=e17] [cursor=pointer]:
+            - /url: "#"
+            - text: Home
+          - link "Vehicles" [ref=e19] [cursor=pointer]:
+            - /url: "#vehicles-section"
+          - link "How it Works" [ref=e20] [cursor=pointer]:
+            - /url: "#"
+          - link "About" [ref=e21] [cursor=pointer]:
+            - /url: "#"
+          - link "Contact" [ref=e22] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=e23]:
+          - button "Wishlist" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+          - button "Toggle theme" [active] [ref=e27] [cursor=pointer]:
+            - img [ref=e641]
+          - button "Cart" [ref=e30] [cursor=pointer]:
+            - img [ref=e31]
+          - button "Sign In" [ref=e35] [cursor=pointer]:
+            - text: Sign In
+            - img [ref=e36]
+    - generic [ref=e38]:
+      - generic:
+        - generic:
+          - img
+        - generic:
+          - img
+        - generic:
+          - img
+      - generic [ref=e45]:
+        - generic [ref=e46]:
+          - generic [ref=e47]:
+            - img [ref=e49]
+            - generic [ref=e51]: "#1 Vehicle Rental Service in the USA"
+          - heading "Rent Your Perfect Ride in seconds." [level=1] [ref=e52]:
+            - generic [ref=e53]: Rent Your
+            - generic [ref=e54]:
+              - generic [ref=e55]:
+                - text: Perfect
+                - img [ref=e56]
+              - text: Ride
+            - generic [ref=e58]: in seconds.
+          - paragraph [ref=e59]: From sleek city scooters to luxury sedans — choose from 500+ premium vehicles at unbeatable prices. No hidden fees, instant confirmation.
+          - generic [ref=e60]:
+            - button "Browse Vehicles" [ref=e61] [cursor=pointer]:
+              - text: Browse Vehicles
+              - img [ref=e62]
+            - button "Watch How It Works" [ref=e64] [cursor=pointer]:
+              - img [ref=e65]
+              - text: Watch How It Works
+          - generic [ref=e68]:
+            - generic [ref=e71]:
+              - generic [ref=e72]:
+                - img [ref=e73]
+                - generic [ref=e78]: Happy Customers
+              - generic [ref=e79]: 10K+
+            - generic [ref=e82]:
+              - generic [ref=e83]:
+                - img [ref=e84]
+                - generic [ref=e87]: Cities Covered
+              - generic [ref=e88]: 100+
+            - generic [ref=e91]:
+              - generic [ref=e92]:
+                - img [ref=e93]
+                - generic [ref=e96]: Premium Vehicles
+              - generic [ref=e97]: 500+
+        - generic [ref=e98]:
+          - generic [ref=e100]:
+            - img [ref=e101]
+            - generic [ref=e104]: Best Price Guarantee
+          - generic [ref=e107]:
+            - generic [ref=e110]: Quick Booking
+            - heading "Find Your Ideal Vehicle" [level=2] [ref=e111]
+            - generic [ref=e112]:
+              - generic [ref=e113]:
+                - generic [ref=e114]: Pickup Location
+                - generic [ref=e115]:
+                  - generic:
+                    - img
+                  - combobox [ref=e116] [cursor=pointer]:
+                    - option "Select your city" [disabled] [selected]
+                    - option "New York, NY"
+                    - option "Los Angeles, CA"
+                    - option "Chicago, IL"
+                    - option "Houston, TX"
+                    - option "Phoenix, AZ"
+                    - option "Philadelphia, PA"
+                    - option "San Antonio, TX"
+                    - option "San Diego, CA"
+                    - option "Dallas, TX"
+                    - option "San Jose, CA"
+                  - img
+              - generic [ref=e117]:
+                - generic [ref=e118]:
+                  - generic [ref=e119]: Pickup
+                  - generic [ref=e120]:
+                    - generic:
+                      - img
+                    - textbox [ref=e121] [cursor=pointer]
+                - generic [ref=e122]:
+                  - generic [ref=e123]: Return
+                  - generic [ref=e124]:
+                    - generic:
+                      - img
+                    - textbox [ref=e125] [cursor=pointer]
+              - button "Find Vehicles" [ref=e126] [cursor=pointer]:
+                - img [ref=e127]
+                - generic [ref=e130]: Find Vehicles
+                - img [ref=e131]
+              - generic [ref=e134]:
+                - generic [ref=e135]:
+                  - img [ref=e136]
+                  - generic [ref=e138]: Secure
+                - generic [ref=e139]:
+                  - img [ref=e140]
+                  - generic [ref=e143]: 24/7 Support
+                - generic [ref=e144]:
+                  - img [ref=e145]
+                  - generic [ref=e147]: Best Rates
+      - generic:
+        - img
+    - main [ref=e148]:
+      - generic [ref=e149]:
+        - generic [ref=e150]:
+          - heading "Available Vehicles" [level=2] [ref=e151]
+          - generic [ref=e152]:
+            - button "Filters" [ref=e153] [cursor=pointer]:
+              - img [ref=e154]
+              - generic [ref=e156]: Filters
+            - combobox [ref=e157]:
+              - option "Recommended" [selected]
+              - 'option "Price: Low to High"'
+              - 'option "Price: High to Low"'
+              - option "Rating"
+        - generic [ref=e159]:
+          - generic:
+            - img
+          - textbox "Search vehicles..." [ref=e160]
+        - generic [ref=e161]:
+          - generic [ref=e162]:
+            - generic [ref=e163]:
+              - img "Royal Enfield Classic 350" [ref=e164]
+              - button [ref=e166] [cursor=pointer]:
+                - img [ref=e167]
+              - generic [ref=e169] [cursor=pointer]: 10% OFF
+            - generic [ref=e170]:
+              - generic [ref=e171]:
+                - heading "Royal Enfield Classic 350" [level=3] [ref=e172]
+                - generic [ref=e173]:
+                  - img [ref=e174]
+                  - generic [ref=e176]: "4.7"
+              - generic [ref=e177]:
+                - generic [ref=e178]:
+                  - img [ref=e179]
+                  - generic [ref=e184]: motorcycle
+                - generic [ref=e185]:
+                  - generic [ref=e186]: "Seats:"
+                  - generic [ref=e187]: "2"
+              - generic [ref=e188]:
+                - img [ref=e189]
+                - generic [ref=e192]: New York, NY
+              - generic [ref=e194]:
+                - generic [ref=e195]: $809
+                - generic [ref=e196]: /day
+                - generic [ref=e197]: $899
+              - generic [ref=e198]:
+                - button "Details" [ref=e199] [cursor=pointer]
+                - button "Book Now" [ref=e200] [cursor=pointer]
+          - generic [ref=e201]:
+            - generic [ref=e202]:
+              - img "Honda Activa 6G" [ref=e203]
+              - button [ref=e205] [cursor=pointer]:
+                - img [ref=e206]
+            - generic [ref=e208]:
+              - generic [ref=e209]:
+                - heading "Honda Activa 6G" [level=3] [ref=e210]
+                - generic [ref=e211]:
+                  - img [ref=e212]
+                  - generic [ref=e214]: "4.5"
+              - generic [ref=e215]:
+                - generic [ref=e216]:
+                  - img [ref=e217]
+                  - generic [ref=e222]: scooter
+                - generic [ref=e223]:
+                  - generic [ref=e224]: "Seats:"
+                  - generic [ref=e225]: "2"
+              - generic [ref=e226]:
+                - img [ref=e227]
+                - generic [ref=e230]: Los Angeles, CA
+              - generic [ref=e232]:
+                - generic [ref=e233]: $499
+                - generic [ref=e234]: /day
+              - generic [ref=e235]:
+                - button "Details" [ref=e236] [cursor=pointer]
+                - button "Book Now" [ref=e237] [cursor=pointer]
+          - generic [ref=e238]:
+            - generic [ref=e239]:
+              - img "TVS Jupiter" [ref=e240]
+              - button [ref=e242] [cursor=pointer]:
+                - img [ref=e243]
+              - generic [ref=e245] [cursor=pointer]: 5% OFF
+            - generic [ref=e246]:
+              - generic [ref=e247]:
+                - heading "TVS Jupiter" [level=3] [ref=e248]
+                - generic [ref=e249]:
+                  - img [ref=e250]
+                  - generic [ref=e252]: "4.3"
+              - generic [ref=e253]:
+                - generic [ref=e254]:
+                  - img [ref=e255]
+                  - generic [ref=e260]: scooter
+                - generic [ref=e261]:
+                  - generic [ref=e262]: "Seats:"
+                  - generic [ref=e263]: "2"
+              - generic [ref=e264]:
+                - img [ref=e265]
+                - generic [ref=e268]: Chicago, IL
+              - generic [ref=e270]:
+                - generic [ref=e271]: $428
+                - generic [ref=e272]: /day
+                - generic [ref=e273]: $450
+              - generic [ref=e274]:
+                - button "Details" [ref=e275] [cursor=pointer]
+                - button "Book Now" [ref=e276] [cursor=pointer]
+          - generic [ref=e277]:
+            - generic [ref=e278]:
+              - img "Ather 450X" [ref=e279]
+              - button [ref=e281] [cursor=pointer]:
+                - img [ref=e282]
+            - generic [ref=e284]:
+              - generic [ref=e285]:
+                - heading "Ather 450X" [level=3] [ref=e286]
+                - generic [ref=e287]:
+                  - img [ref=e288]
+                  - generic [ref=e290]: "4.8"
+              - generic [ref=e291]:
+                - generic [ref=e292]:
+                  - img [ref=e293]
+                  - generic [ref=e298]: scooter
+                - generic [ref=e299]:
+                  - generic [ref=e300]: "Seats:"
+                  - generic [ref=e301]: "2"
+              - generic [ref=e302]:
+                - img [ref=e303]
+                - generic [ref=e306]: Houston, TX
+              - generic [ref=e308]:
+                - generic [ref=e309]: $799
+                - generic [ref=e310]: /day
+              - generic [ref=e311]:
+                - button "Details" [ref=e312] [cursor=pointer]
+                - button "Book Now" [ref=e313] [cursor=pointer]
+          - generic [ref=e314]:
+            - generic [ref=e315]:
+              - img "KTM Duke 250" [ref=e316]
+              - button [ref=e318] [cursor=pointer]:
+                - img [ref=e319]
+            - generic [ref=e321]:
+              - generic [ref=e322]:
+                - heading "KTM Duke 250" [level=3] [ref=e323]
+                - generic [ref=e324]:
+                  - img [ref=e325]
+                  - generic [ref=e327]: "4.6"
+              - generic [ref=e328]:
+                - generic [ref=e329]:
+                  - img [ref=e330]
+                  - generic [ref=e335]: motorcycle
+                - generic [ref=e336]:
+                  - generic [ref=e337]: "Seats:"
+                  - generic [ref=e338]: "2"
+              - generic [ref=e339]:
+                - img [ref=e340]
+                - generic [ref=e343]: Phoenix, AZ
+              - generic [ref=e345]:
+                - generic [ref=e346]: $1299
+                - generic [ref=e347]: /day
+              - generic [ref=e348]:
+                - button "Details" [ref=e349] [cursor=pointer]
+                - button "Book Now" [ref=e350] [cursor=pointer]
+          - generic [ref=e351]:
+            - generic [ref=e352]:
+              - img "Maruti Suzuki Swift" [ref=e353]
+              - button [ref=e355] [cursor=pointer]:
+                - img [ref=e356]
+              - generic [ref=e358] [cursor=pointer]: 8% OFF
+            - generic [ref=e359]:
+              - generic [ref=e360]:
+                - heading "Maruti Suzuki Swift" [level=3] [ref=e361]
+                - generic [ref=e362]:
+                  - img [ref=e363]
+                  - generic [ref=e365]: "4.4"
+              - generic [ref=e366]:
+                - generic [ref=e367]:
+                  - img [ref=e368]
+                  - generic [ref=e372]: hatchback
+                - generic [ref=e373]:
+                  - generic [ref=e374]: "Seats:"
+                  - generic [ref=e375]: "5"
+              - generic [ref=e376]:
+                - img [ref=e377]
+                - generic [ref=e380]: Philadelphia, PA
+              - generic [ref=e382]:
+                - generic [ref=e383]: $1379
+                - generic [ref=e384]: /day
+                - generic [ref=e385]: $1499
+              - generic [ref=e386]:
+                - button "Details" [ref=e387] [cursor=pointer]
+                - button "Book Now" [ref=e388] [cursor=pointer]
+          - generic [ref=e389]:
+            - generic [ref=e390]:
+              - img "Hyundai Creta" [ref=e391]
+              - button [ref=e393] [cursor=pointer]:
+                - img [ref=e394]
+            - generic [ref=e396]:
+              - generic [ref=e397]:
+                - heading "Hyundai Creta" [level=3] [ref=e398]
+                - generic [ref=e399]:
+                  - img [ref=e400]
+                  - generic [ref=e402]: "4.7"
+              - generic [ref=e403]:
+                - generic [ref=e404]:
+                  - img [ref=e405]
+                  - generic [ref=e409]: suv
+                - generic [ref=e410]:
+                  - generic [ref=e411]: "Seats:"
+                  - generic [ref=e412]: "5"
+              - generic [ref=e413]:
+                - img [ref=e414]
+                - generic [ref=e417]: San Antonio, TX
+              - generic [ref=e419]:
+                - generic [ref=e420]: $2499
+                - generic [ref=e421]: /day
+              - generic [ref=e422]:
+                - button "Details" [ref=e423] [cursor=pointer]
+                - button "Book Now" [ref=e424] [cursor=pointer]
+          - generic [ref=e425]:
+            - generic [ref=e426]:
+              - img "Toyota Innova Crysta" [ref=e427]
+              - button [ref=e429] [cursor=pointer]:
+                - img [ref=e430]
+            - generic [ref=e432]:
+              - generic [ref=e433]:
+                - heading "Toyota Innova Crysta" [level=3] [ref=e434]
+                - generic [ref=e435]:
+                  - img [ref=e436]
+                  - generic [ref=e438]: "4.8"
+              - generic [ref=e439]:
+                - generic [ref=e440]:
+                  - img [ref=e441]
+                  - generic [ref=e445]: mpv
+                - generic [ref=e446]:
+                  - generic [ref=e447]: "Seats:"
+                  - generic [ref=e448]: "7"
+              - generic [ref=e449]:
+                - img [ref=e450]
+                - generic [ref=e453]: San Diego, CA
+              - generic [ref=e455]:
+                - generic [ref=e456]: $2999
+                - generic [ref=e457]: /day
+              - generic [ref=e458]:
+                - button "Details" [ref=e459] [cursor=pointer]
+                - button "Book Now" [ref=e460] [cursor=pointer]
+          - generic [ref=e461]:
+            - generic [ref=e462]:
+              - img "Tata Nexon EV" [ref=e463]
+              - button [ref=e465] [cursor=pointer]:
+                - img [ref=e466]
+              - generic [ref=e468] [cursor=pointer]: 12% OFF
+            - generic [ref=e469]:
+              - generic [ref=e470]:
+                - heading "Tata Nexon EV" [level=3] [ref=e471]
+                - generic [ref=e472]:
+                  - img [ref=e473]
+                  - generic [ref=e475]: "4.6"
+              - generic [ref=e476]:
+                - generic [ref=e477]:
+                  - img [ref=e478]
+                  - generic [ref=e482]: suv
+                - generic [ref=e483]:
+                  - generic [ref=e484]: "Seats:"
+                  - generic [ref=e485]: "5"
+              - generic [ref=e486]:
+                - img [ref=e487]
+                - generic [ref=e490]: Dallas, TX
+              - generic [ref=e492]:
+                - generic [ref=e493]: $2023
+                - generic [ref=e494]: /day
+                - generic [ref=e495]: $2299
+              - generic [ref=e496]:
+                - button "Details" [ref=e497] [cursor=pointer]
+                - button "Book Now" [ref=e498] [cursor=pointer]
+          - generic [ref=e499]:
+            - generic [ref=e500]:
+              - img "Mercedes-Benz E-Class" [ref=e501]
+              - button [ref=e503] [cursor=pointer]:
+                - img [ref=e504]
+            - generic [ref=e506]:
+              - generic [ref=e507]:
+                - heading "Mercedes-Benz E-Class" [level=3] [ref=e508]
+                - generic [ref=e509]:
+                  - img [ref=e510]
+                  - generic [ref=e512]: "4.9"
+              - generic [ref=e513]:
+                - generic [ref=e514]:
+                  - img [ref=e515]
+                  - generic [ref=e519]: luxury
+                - generic [ref=e520]:
+                  - generic [ref=e521]: "Seats:"
+                  - generic [ref=e522]: "5"
+              - generic [ref=e523]:
+                - img [ref=e524]
+                - generic [ref=e527]: San Jose, CA
+              - generic [ref=e529]:
+                - generic [ref=e530]: $8999
+                - generic [ref=e531]: /day
+              - generic [ref=e532]:
+                - button "Details" [ref=e533] [cursor=pointer]
+                - button "Book Now" [ref=e534] [cursor=pointer]
+      - generic [ref=e536]:
+        - generic [ref=e537]:
+          - img [ref=e539]
+          - heading "Safe & Secure" [level=3] [ref=e541]
+          - paragraph [ref=e542]: All our vehicles are regularly serviced and sanitized for your safety and peace of mind.
+        - generic [ref=e543]:
+          - img [ref=e545]
+          - heading "24/7 Support" [level=3] [ref=e548]
+          - paragraph [ref=e549]: Our team is available round the clock to assist you with any issues or questions.
+        - generic [ref=e550]:
+          - img [ref=e552]
+          - heading "Affordable Prices" [level=3] [ref=e554]
+          - paragraph [ref=e555]: Enjoy the best rates with no hidden charges or fees. Transparent pricing guaranteed.
+    - contentinfo [ref=e556]:
+      - generic [ref=e557]:
+        - generic [ref=e558]:
+          - generic [ref=e559]:
+            - generic [ref=e560]:
+              - img [ref=e562]
+              - heading "CarGo" [level=3] [ref=e566]
+            - paragraph [ref=e567]: Your trusted partner for all your vehicle rental needs. Affordable, reliable, and convenient service across the USA.
+            - generic [ref=e568]:
+              - link "Facebook" [ref=e569] [cursor=pointer]:
+                - /url: https://www.facebook.com/
+                - img [ref=e570]
+              - link "Twitter" [ref=e572] [cursor=pointer]:
+                - /url: https://twitter.com/
+                - img [ref=e573]
+              - link "Instagram" [ref=e575] [cursor=pointer]:
+                - /url: https://www.instagram.com/
+                - img [ref=e576]
+              - link "LinkedIn" [ref=e578] [cursor=pointer]:
+                - /url: https://www.linkedin.com/
+                - img [ref=e579]
+          - generic [ref=e581]:
+            - heading "Contact Us" [level=3] [ref=e582]
+            - list [ref=e583]:
+              - listitem [ref=e584]:
+                - img [ref=e585]
+                - generic [ref=e588]:
+                  - text: 123 Drive Avenue, Downtown
+                  - text: New York, NY 10001
+              - listitem [ref=e589]:
+                - img [ref=e590]
+                - generic [ref=e592]: +1 (555) 123-4567
+              - listitem [ref=e593]:
+                - img [ref=e594]
+                - generic [ref=e597]: support@cargo.com
+          - generic [ref=e598]:
+            - heading "Newsletter" [level=3] [ref=e599]
+            - paragraph [ref=e600]: Subscribe to our newsletter for exclusive offers and updates
+            - generic [ref=e602]:
+              - textbox "Your email address" [ref=e603]
+              - button "Subscribe" [ref=e604] [cursor=pointer]
+            - paragraph [ref=e605]: By subscribing, you agree to our Privacy Policy and consent to receive updates from our company.
+        - generic [ref=e607]: © 2026 CarGo. All rights reserved.
+        - button "Back to top" [ref=e609] [cursor=pointer]:
+          - img [ref=e610]
+  - alert [ref=e612]
+  - button "Open Next.js Dev Tools" [ref=e618] [cursor=pointer]:
+    - img [ref=e619]
